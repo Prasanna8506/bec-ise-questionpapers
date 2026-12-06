@@ -1,0 +1,481 @@
+
+/* =================================
+   GLOBAL STYLES
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --purple: #A366E8;
+    --purple-dark: #8748CF;
+    --cream: #FFFBEB;
+    --black: #111111;
+    --lime: #C9FF48;
+    --blue: #A9DFFF;
+    --pink: #C69AFF;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--purple);
+
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--black);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 20px;
+}
+
+/* =================================
+   MAIN CONTAINER
+================================= */
+
+.main-container {
+    width: 100%;
+    max-width: 1200px;
+
+    background: var(--cream);
+    border: 3px solid var(--black);
+
+    box-shadow: 10px 10px 0 var(--black);
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.header {
+    min-height: 75px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 15px;
+
+    border-bottom: 2px solid var(--black);
+}
+
+.header h2 {
+    font-size: clamp(17px, 2.5vw, 25px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* =================================
+   NAVIGATION
+================================= */
+
+.navbar {
+    min-height: 58px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: clamp(30px, 8vw, 90px);
+
+    border-bottom: 2px solid var(--black);
+    padding: 10px 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--black);
+
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+
+    position: relative;
+    transition: 0.2s ease;
+}
+
+.nav-link::after {
+    content: "";
+
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+
+    width: 0;
+    height: 3px;
+
+    background: var(--purple);
+
+    transition: width 0.2s ease;
+}
+
+.nav-link:hover {
+    color: var(--purple-dark);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* =================================
+   YEAR SECTION
+================================= */
+
+.year-section {
+    padding: 65px 60px;
+}
+
+/* =================================
+   HEADING
+================================= */
+
+.heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.tag {
+    display: inline-block;
+
+    background: var(--lime);
+    border: 2px solid var(--black);
+
+    padding: 9px 15px;
+    margin-bottom: 20px;
+
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.heading h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    font-weight: 900;
+
+    letter-spacing: -2px;
+    line-height: 1.15;
+
+    margin-bottom: 15px;
+}
+
+.heading h1 span {
+    color: var(--purple);
+}
+
+.heading p {
+    color: #66615A;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =================================
+   YEAR BUTTONS
+================================= */
+
+.year-options {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 22px;
+}
+
+.year-button {
+    position: relative;
+
+    min-height: 235px;
+
+    padding: 25px 22px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+
+    border: 3px solid var(--black);
+
+    box-shadow: 7px 7px 0 var(--black);
+
+    font-family: inherit;
+    color: var(--black);
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                filter 0.2s ease;
+}
+
+/* BUTTON COLORS */
+
+.year-one {
+    background: var(--pink);
+}
+
+.year-two {
+    background: var(--blue);
+}
+
+.year-three {
+    background: var(--lime);
+}
+
+/* HOVER EFFECT */
+
+.year-button:hover {
+    transform: translate(4px, 4px);
+    box-shadow: 3px 3px 0 var(--black);
+    filter: brightness(1.04);
+}
+
+/* CLICK EFFECT */
+
+.year-button:active {
+    transform: translate(7px, 7px);
+    box-shadow: none;
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.year-button:focus-visible {
+    outline: 3px dashed var(--purple-dark);
+    outline-offset: 6px;
+}
+
+/* =================================
+   BUTTON CONTENT
+================================= */
+
+.year-number {
+    font-size: 52px;
+    font-weight: 900;
+
+    opacity: 0.35;
+}
+
+.year-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 10px;
+}
+
+.batch-label {
+    display: inline-block;
+
+    background: var(--cream);
+    border: 2px solid var(--black);
+
+    padding: 7px 10px;
+
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+}
+
+.year-info strong {
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 900;
+
+    letter-spacing: -0.5px;
+}
+
+.year-info small {
+    font-size: 9px;
+    font-weight: 900;
+
+    letter-spacing: 0.7px;
+}
+
+/* =================================
+   ARROW
+================================= */
+
+.arrow {
+    position: absolute;
+
+    top: 18px;
+    right: 20px;
+
+    font-size: 29px;
+    font-weight: 900;
+
+    transition: transform 0.2s ease;
+}
+
+.year-button:hover .arrow {
+    transform: translate(4px, -4px);
+}
+
+/* =================================
+   BOTTOM MESSAGE
+================================= */
+
+.bottom-message {
+    margin-top: 55px;
+    text-align: center;
+}
+
+.bottom-message p {
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    line-height: 1.8;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    min-height: 50px;
+
+    border-top: 2px solid var(--black);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 12px 25px;
+
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 850px) {
+
+    .year-section {
+        padding: 50px 30px;
+    }
+
+    .year-options {
+        gap: 15px;
+    }
+
+    .year-button {
+        min-height: 210px;
+        padding: 20px 15px;
+    }
+
+    .year-number {
+        font-size: 42px;
+    }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 18px 12px;
+    }
+
+    .main-container {
+        box-shadow: 5px 5px 0 var(--black);
+    }
+
+    .header {
+        min-height: 65px;
+        padding: 12px 5px;
+    }
+
+    .header h2 {
+        font-size: clamp(14px, 4vw, 20px);
+    }
+
+    .navbar {
+        min-height: 55px;
+        justify-content: space-evenly;
+        gap: 10px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .year-section {
+        padding: 40px 22px;
+    }
+
+    .heading {
+        margin-bottom: 35px;
+    }
+
+    .heading h1 {
+        font-size: 36px;
+    }
+
+    .heading p {
+        font-size: 12px;
+    }
+
+    .year-options {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .year-button {
+        min-height: 165px;
+        padding: 20px 22px;
+    }
+
+    .year-number {
+        font-size: 38px;
+    }
+
+    .year-info strong {
+        font-size: 25px;
+    }
+
+    .bottom-message {
+        margin-top: 40px;
+    }
+
+    .footer {
+        flex-direction: column;
+        justify-content: center;
+        gap: 9px;
+
+        text-align: center;
+        padding: 15px 8px;
+    }
+
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 360px) {
+
+    .year-section {
+        padding: 35px 15px;
+    }
+
+    .heading h1 {
+        font-size: 30px;
+    }
+
+    .year-button {
+        min-height: 155px;
+        padding: 18px;
+    }
+
+}
